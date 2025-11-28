@@ -1,0 +1,59 @@
+@use '../abstracts/functions' as function;
+@use '../abstracts/placeholders' as *;
+
+.product {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: function.rem(16);
+
+  &__image {
+    padding: function.rem(16);
+
+    img {
+      width: 100%;
+      height: function.rem(200);
+      object-fit: contain;
+    }
+  }
+
+  &__title {
+    font-weight: 500;
+    font-size: function.rem(20);
+  }
+
+  &__slider {
+    height: function.rem(200);
+  }
+
+  &__button {
+    margin-top: auto;
+  }
+
+  &__content {
+    padding: function.rem(16);
+  }
+
+  &__reviews {
+    display: grid;
+    gap: function.rem(12);
+  }
+
+  &__block {
+    @extend %flex-column;
+
+    padding: function.rem(16);
+    gap: function.rem(16);
+  }
+
+  &__details,
+  &__reviews {
+    grid-column: 2 span;
+  }
+
+  &__image,
+  &__block,
+  &__details {
+    border-radius: var(--radius-8);
+    background-color: var(--color-gray-700);
+  }
+}

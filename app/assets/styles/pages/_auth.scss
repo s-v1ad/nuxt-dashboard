@@ -1,0 +1,25 @@
+@use '../abstracts/placeholders' as *;
+@use '../abstracts/functions' as function;
+
+.auth {
+  @extend %flex-all-center;
+
+  height: 100%;
+
+  &__inner {
+    border-radius: var(--radius-16);
+    padding: function.rem(20);
+    width: function.rem(300);
+    background-color: var(--color-gray-300);
+  }
+
+  &__form {
+    display: grid;
+    gap: function.rem(12);
+  }
+
+  &__submit {
+    margin-top: function.rem(8);
+    width: 100%;
+  }
+}

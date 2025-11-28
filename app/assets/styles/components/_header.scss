@@ -1,0 +1,27 @@
+@use '../abstracts/functions' as function;
+
+.header {
+  padding: function.rem(16) function.rem(16) function.rem(16) 0;
+  height: 100%;
+
+  &__inner {
+    border-radius: var(--radius-8);
+    padding: function.rem(12);
+    height: 100%;
+    box-shadow: var(--shadow-1);
+    background-color: var(--color-gray-700);
+  }
+
+  &__user {
+    display: flex;
+    margin-left: auto;
+    border-radius: var(--radius-16);
+    padding: function.rem(4) function.rem(12);
+    width: fit-content;
+    background-color: var(--color-gray-600);
+
+    &.router-link-active {
+      background-color: var(--color-blue-500);
+    }
+  }
+}

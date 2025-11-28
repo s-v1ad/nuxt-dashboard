@@ -1,0 +1,24 @@
+@use '../../abstracts/placeholders' as *;
+@use '../../abstracts/functions' as function;
+
+.avatar {
+  @extend %flex-v-center;
+
+  gap: function.rem(12);
+
+  &__image {
+    width: var(--size);
+  }
+
+  &--small {
+    --size: #{function.rem(40)};
+  }
+
+  &--medium {
+    --size: #{function.rem(60)};
+  }
+
+  &--large {
+    --size: #{function.rem(80)};
+  }
+}

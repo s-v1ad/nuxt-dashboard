@@ -1,0 +1,20 @@
+@use '../../abstracts/functions' as function;
+
+.input {
+  width: 100%;
+
+  &__value {
+    border: 1px solid var(--color-gray-400);
+    border-radius: var(--radius-4);
+    padding: function.rem(8);
+    width: 100%;
+    height: 100%;
+    font-size: function.rem(16);
+    transition: border-color var(--transition-delay-2);
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-blue-400);
+    }
+  }
+}

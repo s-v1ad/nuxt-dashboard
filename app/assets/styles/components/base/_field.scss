@@ -1,0 +1,19 @@
+@use '../../abstracts/functions' as function;
+
+.field {
+  display: grid;
+  gap: function.rem(4);
+
+  &__label {
+    width: fit-content;
+    font-weight: 500;
+    font-size: function.rem(14);
+    color: var(--color-gray-700);
+  }
+
+  &--white {
+    .field__label {
+      color: var(--color-white);
+    }
+  }
+}

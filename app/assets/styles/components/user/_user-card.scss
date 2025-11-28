@@ -1,0 +1,39 @@
+@use '../../abstracts/functions' as function;
+
+.user-card {
+  --user-card-bg: var(--color-gray-700);
+
+  border-radius: var(--radius-8);
+  padding: function.rem(8);
+  box-shadow: var(--shadow-1);
+  background-color: var(--user-card-bg);
+  transition: var(--transition-delay-2);
+
+  &__image {
+    display: block;
+    margin: 0 auto function.rem(12) auto;
+    width: fit-content;
+  }
+
+  &__name {
+    display: block;
+    font-weight: 600;
+    font-size: function.rem(16);
+    text-align: center;
+    color: var(--color-white);
+  }
+
+  &:hover {
+    box-shadow: var(--shadow-3);
+    background-color: var(--color-gray-600);
+    cursor: pointer;
+  }
+
+  &--admin {
+    --user-card-bg: var(--color-blue-800);
+  }
+
+  &--moderator {
+    --user-card-bg: var(--color-green-800);
+  }
+}

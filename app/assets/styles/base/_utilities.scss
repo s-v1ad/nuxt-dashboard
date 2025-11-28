@@ -1,0 +1,22 @@
+@use '../abstracts/mixins' as mixin;
+@use '../abstracts/functions' as function;
+@use '../abstracts/placeholders' as *;
+
+.container {
+  margin: 0 auto;
+  padding: 0 function.rem(8);
+  width: 100%;
+  max-width: function.rem(1280);
+
+  @include mixin.mq('xl') {
+    max-width: 100%;
+  }
+}
+
+.disable-animation * {
+  transition: none !important;
+}
+
+.grecaptcha-badge {
+  display: none;
+}

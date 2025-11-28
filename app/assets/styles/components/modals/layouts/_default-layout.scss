@@ -1,0 +1,33 @@
+@use '../../../abstracts/functions' as function;
+
+.default-layout {
+  position: relative;
+  border-radius: var(--radius-16);
+  width: 500px;
+  background-color: var(--color-gray-700);
+
+  &__title {
+    font-weight: 600;
+    font-size: function.rem(24);
+    color: var(--color-white);
+  }
+
+  &__content {
+    border-bottom: function.rem(1) solid var(--color-gray-600);
+    padding: function.rem(16);
+  }
+
+  &__main {
+    padding: function.rem(16);
+  }
+
+  &__close {
+    position: absolute;
+    right: function.rem(16);
+    top: function.rem(16);
+    width: function.rem(24);
+    height: function.rem(24);
+    color: var(--color-blue-200);
+    cursor: pointer;
+  }
+}

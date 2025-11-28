@@ -1,0 +1,49 @@
+@use '../../abstracts/functions' as function;
+@use '../../abstracts/placeholders' as *;
+
+.button {
+  position: relative;
+  border-radius: var(--radius-4);
+  padding: function.rem(12);
+  width: fit-content;
+  color: var(--color-white);
+  background-color: var(--color-blue-400);
+  gap: function.rem(8);
+
+  &__loader {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  &__content {
+    font-size: function.rem(16);
+    transition: var(--transition-delay-2);
+  }
+
+  &:not(:disabled) {
+    &:hover {
+      background-color: var(--color-blue-500);
+    }
+
+    &:active {
+      background-color: var(--color-blue-600);
+    }
+  }
+
+  &:disabled {
+    background-color: var(--color-gray-400);
+    cursor: not-allowed;
+  }
+
+  &--pending {
+    opacity: 0.7;
+
+    .button {
+      &__content {
+        opacity: 0;
+      }
+    }
+  }
+}

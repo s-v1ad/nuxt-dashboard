@@ -1,0 +1,42 @@
+@use 'sass:math';
+@use 'sass:string';
+
+@function rem($px) {
+  $result: math.div($px, 16) * 1rem;
+
+  @return $result;
+}
+
+@function toEm($px, $current: 16) {
+  $result: math.div($px, $current) + em;
+
+  @return $result;
+}
+
+@function HexToRGB($hex) {
+  $hex: string.slice($hex, 2);
+
+  @return red($hex), green($hex), blue($hex);
+}
+
+@function responsive($min-size, $max-size, $min-width: 375, $max-width: 1440) {
+  $min-size-rem: rem($min-size);
+  $max-size-rem: rem($max-size);
+  $min-width-rem: rem($min-width);
+  $max-width-rem: rem($max-width);
+
+  // Расчет slope без единиц
+  $slope: math.div(($max-size-rem - $min-size-rem), ($max-width-rem - $min-width-rem));
+
+  // Расчет y-axis-intersection
+  $y-axis-intersection: $min-size-rem - $min-width-rem * $slope;
+
+  // Возвращаем значение с использованием clamp
+  $return-value: clamp(
+    #{$min-size-rem},
+    #{$y-axis-intersection} + #{$slope} * 100vw,
+    #{$max-size-rem}
+  );
+
+  @return $return-value;
+}

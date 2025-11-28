@@ -1,0 +1,33 @@
+@use '../../abstracts/functions' as function;
+@use '../../abstracts/placeholders' as *;
+
+.tabs {
+  @extend %flex-v-center;
+
+  border-bottom: function.rem(1) solid var(--color-gray-600);
+
+  &__item {
+    position: relative;
+    padding: function.rem(8) function.rem(16);
+    color: var(--color-white);
+    cursor: pointer;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: function.rem(-2);
+      border-radius: var(--radius-4);
+      width: 100%;
+      height: function.rem(4);
+      background-color: var(--color-blue-300);
+      opacity: 0;
+    }
+
+    &--active {
+      &::before {
+        opacity: 1;
+      }
+    }
+  }
+}

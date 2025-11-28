@@ -1,0 +1,9 @@
+@use '../abstracts/functions' as function;
+
+.products {
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(function.rem(300), 1fr));
+    gap: function.rem(16);
+  }
+}

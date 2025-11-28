@@ -1,0 +1,49 @@
+@use '../../abstracts/functions' as function;
+@use '../../abstracts/placeholders' as *;
+
+.review-card {
+  display: flex;
+  align-items: flex-start;
+  border: function.rem(1) solid var(--color-gray-600);
+  border-radius: var(--radius-16);
+  padding: function.rem(12);
+  gap: function.rem(12);
+
+  &__content {
+    flex: 1;
+  }
+
+  &__head {
+    @extend %flex-all-sb;
+  }
+
+  &__image {
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    width: function.rem(50);
+    height: function.rem(50);
+    background-color: var(--color-gray-600);
+  }
+
+  &__rating {
+    @extend %flex-v-center;
+
+    gap: function.rem(4);
+
+    svg {
+      width: function.rem(16);
+      height: function.rem(16);
+    }
+  }
+
+  &__title {
+    margin-bottom: function.rem(4);
+    font-weight: 500;
+    font-size: function.rem(16);
+  }
+
+  &__text {
+    font-size: function.rem(14);
+  }
+}

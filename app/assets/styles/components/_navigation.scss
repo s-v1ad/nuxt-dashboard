@@ -1,0 +1,61 @@
+@use '../abstracts/functions' as function;
+@use '../abstracts/placeholders' as *;
+
+.navigation {
+  padding: function.rem(16);
+  height: 100%;
+
+  &__inner {
+    @extend %flex-column;
+
+    border-radius: var(--radius-8);
+    height: 100%;
+    box-shadow: var(--shadow-1);
+    background-color: var(--color-gray-700);
+  }
+
+  &__header {
+    padding: function.rem(20);
+    font-weight: 600;
+    font-size: function.rem(30);
+    color: var(--color-white);
+  }
+
+  &__list {
+    flex: 1;
+    list-style: none;
+  }
+
+  &__link {
+    display: flex;
+    padding: function.rem(12) function.rem(16);
+    font-size: function.rem(18);
+    text-decoration: none;
+    color: var(--color-gray-300);
+    gap: function.rem(12);
+
+    svg {
+      width: function.rem(20);
+      height: function.rem(20);
+    }
+
+    &:hover {
+      color: var(--color-white);
+      background-color: var(--color-gray-600);
+    }
+
+    &.router-link-active {
+      color: var(--color-white);
+      background-color: var(--color-gray-600);
+    }
+  }
+
+  &__footer {
+    padding: 0 function.rem(16) function.rem(16);
+  }
+
+  &__logout {
+    margin-top: auto;
+    width: 100%;
+  }
+}

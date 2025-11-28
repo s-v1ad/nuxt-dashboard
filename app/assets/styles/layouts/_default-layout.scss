@@ -1,0 +1,23 @@
+@use '../abstracts/functions' as function;
+
+.default-layout {
+  display: grid;
+  grid-template-columns: function.rem(300) 1fr;
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+
+  &__header {
+    grid-column: 2 / -1;
+  }
+
+  &__navigation {
+    grid-row: 2 span;
+  }
+
+  &__content {
+    grid-column: 2 / -1;
+    overflow: hidden;
+    border-radius: var(--radius-8);
+    padding: 0 function.rem(16) function.rem(16) 0;
+  }
+}
